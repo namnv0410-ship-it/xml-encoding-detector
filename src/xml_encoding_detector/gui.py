@@ -18,6 +18,8 @@ from xml_encoding_detector.report import (
     write_markdown_report,
 )
 import tkinter as tk
+import os
+import webbrowser
 from tkinter import ttk
 
 
@@ -47,9 +49,15 @@ class XMLDetectorApp:
         self.recursive_var = tk.BooleanVar(
             value=True
         )
+        self.invalid_only_var = tk.BooleanVar(
+            value=False
+        )
+        
         self.results = []
 
         self.encodings = {}
+
+        self.sort_reverse = {}
 
         self.valid_count = 0
 
@@ -163,6 +171,14 @@ class XMLDetectorApp:
             anchor="w",
             pady=10,
         )
+        ttk.Checkbutton(
+            frame,
+            text="Show Only Invalid XML",
+            variable=self.invalid_only_var,
+        ).pack(
+            anchor="w",
+            pady=5,
+        )
 
         ttk.Label(
             frame,
@@ -216,6 +232,16 @@ class XMLDetectorApp:
             expand=True,
             padx=(5, 0),
         )
+        ttk.Button(
+            button_frame,
+            text="Open File",
+            command=self.open_selected_file,
+        ).pack(
+            side="left",
+            fill="x",
+            expand=True,
+            padx=(5, 0),
+        ) 
         
     def _build_stats_panel(
         self,
@@ -306,6 +332,8 @@ class XMLDetectorApp:
             self.table.heading(
                 column,
                 text=column.title(),
+                command=lambda c=column:
+                    self.sort_column(c),
             )
         self.table.column(
             "file",
@@ -333,7 +361,16 @@ class XMLDetectorApp:
             fill="both",
             expand=True,
         )
+        self.table.tag_configure(
+            "invalid",
+            foreground="red",
+        )
 
+
+        self.table.bind(
+            "<Double-1>",
+            self.show_details,
+        )
     def _build_status_bar(
         self,
         parent: ttk.Frame,
@@ -378,6 +415,7 @@ class XMLDetectorApp:
         files_scanned = 0
         valid_xml = 0
         invalid_xml = 0
+        first_invalid_item = None
         encodings = {}
         results = []
         pattern = (
@@ -417,14 +455,26 @@ class XMLDetectorApp:
             results.append(
                 {
                     "file": xml_file.name,
+                    "path": str(xml_file),
                     "valid": validation.valid,
                     "encoding": encoding,
                     "error": validation.error,
                 }
             )
 
+            if (
+                self.invalid_only_var.get()
+                and validation.valid
+            ):
+                continue
 
-            self.table.insert(
+            row_tag = (
+                "invalid"
+                if not validation.valid
+                else ""
+            )
+
+            item = self.table.insert(
                 "",
                 "end",
                 values=(
@@ -433,27 +483,35 @@ class XMLDetectorApp:
                     encoding,
                     validation.error or "",
                 ),
+                tags=(row_tag,),
             )
                 
-            self.valid_label.config(
-                text=f"Valid XML: {valid_xml}"
-            )
+            if (
+                not validation.valid
+                and first_invalid_item is None
+            ):
+                first_invalid_item = item
 
-            self.invalid_label.config(
-                text=f"Invalid XML: {invalid_xml}"
-            )
-            top_encoding = (
-                max(
-                    encodings,
-                    key=encodings.get,
-                )
-                if encodings
-                else "N/A"
-            )
 
-            self.encoding_label.config(
-                text=f"Top Encoding: {top_encoding}"
+        self.valid_label.config(
+            text=f"Valid XML: {valid_xml}"
+        )
+
+        self.invalid_label.config(
+            text=f"Invalid XML: {invalid_xml}"
+        )
+        top_encoding = (
+            max(
+                encodings,
+                key=encodings.get,
             )
+            if encodings
+            else "N/A"
+        )
+
+        self.encoding_label.config(
+            text=f"Top Encoding: {top_encoding}"
+        )    
         self.files_label.config(
             text=f"Files Scanned: {files_scanned}"
         )
@@ -464,6 +522,20 @@ class XMLDetectorApp:
         self.valid_count = valid_xml
 
         self.invalid_count = invalid_xml
+
+        if first_invalid_item:
+            self.table.selection_set(
+                first_invalid_item
+            )
+
+            self.table.focus(
+                first_invalid_item
+            )
+
+            self.table.see(
+                first_invalid_item
+            )
+
         self.status.config(
             text="Scan complete"
         )
@@ -505,10 +577,7 @@ class XMLDetectorApp:
                 self.invalid_count,
             )
         elif output_format == "csv":
-            print(
-                "CSV RESULTS:",
-                self.results,
-            )
+            
             write_csv_report(
                 output_file,
                 self.results,
@@ -536,13 +605,18 @@ class XMLDetectorApp:
             )
 
 
-        messagebox.showinfo(
-            "Export",
+        answer = messagebox.askyesno(
+            "Export Complete",
             (
-                f"Export {output_format.upper()} "
-                f"to:\n{output_file}"
+                f"{output_format.upper()} "
+                f"report created.\n\n"
+                f"Open now?"
             ),
         )
+        if answer:
+            webbrowser.open(
+                output_file
+            )
 
         self.status.config(
             text=(
@@ -550,6 +624,104 @@ class XMLDetectorApp:
                 f"{output_format.upper()}"
             )
         )
+
+    def sort_column(
+        self,
+        column,
+    ) -> None:
+        reverse = (
+            self.sort_reverse.get(
+                column,
+                False,
+            )
+        )
+
+        items = []
+
+        for item in self.table.get_children():
+            value = self.table.set(
+                item,
+                column,
+            )
+
+            items.append(
+                (value, item)
+            )
+
+        items.sort(
+            reverse=reverse
+        )
+
+        for index, (
+            value,
+            item,
+        ) in enumerate(items):
+            self.table.move(
+                item,
+                "",
+                index,
+            )
+
+        self.sort_reverse[
+            column
+        ] = not reverse
+
+    def show_details(
+        self,
+        event,
+    ) -> None:
+        selected = (
+            self.table.selection()
+        )
+
+        if not selected:
+            return
+
+        values = self.table.item(
+            selected[0],
+            "values",
+        )
+
+        messagebox.showinfo(
+            "XML Details",
+            (
+                f"File: {values[0]}\n\n"
+                f"Valid: {values[1]}\n\n"
+                f"Encoding: {values[2]}\n\n"
+                f"Error:\n{values[3]}"
+            ),
+        )
+
+    def open_selected_file(
+        self,
+    ) -> None:
+        selected = (
+            self.table.selection()
+        )
+
+        if not selected:
+            messagebox.showwarning(
+                "No File Selected",
+                "Please select a file first.",
+            )
+            return
+
+        values = self.table.item(
+            selected[0],
+            "values",
+        )
+
+        filename = values[0]
+
+        for result in self.results:
+            if (
+                result["file"]
+                == filename
+            ):
+                os.startfile(
+                    result["path"]
+                )
+                return
 
 def main() -> None:
     root = tk.Tk()
