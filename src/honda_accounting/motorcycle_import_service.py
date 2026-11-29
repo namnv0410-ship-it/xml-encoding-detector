@@ -81,14 +81,13 @@ class MotorcycleImportService:
         )
 
         mapping_results = [
-            self._vehicle_mapper.map(
+            self._vehicle_mapper.map_vehicle(
                 vehicle
             )
             for vehicle in vehicles
         ]
 
-        validation_report = None
-
+        
         mapped_vehicles = [
             result.mapped_vehicle
             for result in mapping_results
@@ -110,10 +109,7 @@ class MotorcycleImportService:
             ),
         )
 
-        return ImportResult(
-            report=report,
-        )
-
+        
         if report.has_errors:
 
             return ImportResult(
