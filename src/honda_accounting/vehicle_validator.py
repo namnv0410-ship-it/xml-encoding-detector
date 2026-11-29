@@ -75,7 +75,7 @@ class VehicleValidator:
                     ),
                 )
 
-            if not vehicle.item_code:
+            if not vehicle.misa_item_code:
 
                 report.add_error(
                     code="E003",
@@ -94,7 +94,7 @@ class VehicleValidator:
                 report.add_error(
                     code="E004",
                     message=(
-                        f"Xe [{vehicle.item_code}] "
+                        f"Xe [{vehicle.misa_item_code}] "
                         f"chưa có Giá nhập."
                     ),
                     suggestion=(
@@ -108,7 +108,7 @@ class VehicleValidator:
                 report.add_error(
                     code="E005",
                     message=(
-                        f"Xe [{vehicle.item_code}] "
+                        f"Xe [{vehicle.misa_item_code}] "
                         f"chưa có % VAT."
                     ),
                     suggestion=(
@@ -122,7 +122,7 @@ class VehicleValidator:
                 report.add_error(
                     code="E006",
                     message=(
-                        f"Xe [{vehicle.item_code}] "
+                        f"Xe [{vehicle.misa_item_code}] "
                         f"chưa có Tiền VAT."
                     ),
                     suggestion=(
@@ -294,7 +294,7 @@ class VehicleValidator:
                 report.add_warning(
                     code="W001",
                     message=(
-                        f"Xe [{vehicle.item_code}] "
+                        f"Xe [{vehicle.misa_item_code}] "
                         f"chưa khai báo "
                         f"màu sơn."
                     ),
@@ -335,9 +335,9 @@ class VehicleValidator:
         )
 
         if (
-            subtotal != invoice.subtotal
-            or vat_total != invoice.vat_total
-            or grand_total != invoice.grand_total
+            subtotal != invoice.header.total_before_tax
+            or vat_total != invoice.header.vat_amount
+            or grand_total != invoice.header.total_amount
         ):
 
             report.add_error(
@@ -347,13 +347,13 @@ class VehicleValidator:
                     "không khớp XML.\n"
                     f"Subtotal: "
                     f"{subtotal:,} / "
-                    f"{invoice.subtotal:,}\n"
+                    f"{invoice.header.total_before_tax:,}\n"
                     f"VAT: "
                     f"{vat_total:,} / "
-                    f"{invoice.vat_total:,}\n"
+                    f"{invoice.header.vat_amount:,}\n"
                     f"Grand Total: "
                     f"{grand_total:,} / "
-                    f"{invoice.grand_total:,}"
+                    f"{invoice.header.total_amount:,}"
                 ),
                 suggestion=(
                     "Kiểm tra lại Giá nhập, "

@@ -1,6 +1,3 @@
-from .xml_parser import (
-    XmlParser,
-)
 
 from .pgh_parser import (
     PghParser,
@@ -38,7 +35,7 @@ class MotorcycleImportService:
 
     def __init__(
         self,
-        xml_parser: XmlParser,
+        xml_parser,
         pgh_parser: PghParser,
         catalog_loader,
         vehicle_mapper: VehicleMapper,
@@ -70,9 +67,13 @@ class MotorcycleImportService:
             .parse(xml_file)
         )
 
-        vehicles = (
+        delivery_sheet = (
             self._pgh_parser
             .parse(pgh_file)
+        )
+
+        vehicles = (
+            delivery_sheet.vehicles
         )
 
         catalog = (

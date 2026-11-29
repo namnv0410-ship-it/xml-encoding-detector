@@ -19,22 +19,22 @@ class NkBuilder:
             rows.append(
                 NkXmRow(
                     posting_date=
-                    invoice.invoice_date,
+                    invoice.header.invoice_date,
 
                     document_date=
-                    invoice.invoice_date,
+                    invoice.header.invoice_date,
 
                     delivery_no=
-                    invoice.delivery_no,
+                    invoice.header.delivery_note_no,
 
                     invoice_serial=
-                    invoice.invoice_serial,
+                    "",
 
                     invoice_no=
-                    invoice.invoice_no,
+                    invoice.header.invoice_no,
 
                     invoice_date=
-                    invoice.invoice_date,
+                    invoice.header.invoice_date,
 
                     supplier_tax_code=
                     "2500150543",
@@ -82,7 +82,7 @@ class NkBuilder:
             rows.append(
                 NkMqcXmRow(
                     delivery_no=
-                    invoice.delivery_no,
+                    invoice.header.delivery_note_no,
 
                     item_code=
                     vehicle.misa_item_code,
