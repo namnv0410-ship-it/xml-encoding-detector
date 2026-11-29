@@ -98,11 +98,23 @@ class NkExcelExporter:
             data
         )
 
-        df.to_excel(
+        with pd.ExcelWriter(
             output_file,
-            index=False,
-        )
+            engine="openpyxl",
+            date_format="DD/MM/YYYY",
+            datetime_format="DD/MM/YYYY",
+        ) as writer:
 
+            df.to_excel(
+                writer,
+                index=False,
+            )
+
+            ws = writer.book.active
+
+            for column in ["E", "F", "K"]:
+                for cell in ws[column][1:]:
+                     cell.number_format = "dd/mm/yyyy"
     @staticmethod
     def export_nk_mqc(
         rows,
@@ -148,7 +160,14 @@ class NkExcelExporter:
             data
         )
 
-        df.to_excel(
+        with pd.ExcelWriter(
             output_file,
-            index=False,
-        )
+            engine="openpyxl",
+            date_format="DD/MM/YYYY",
+            datetime_format="DD/MM/YYYY",
+        ) as writer:
+
+            df.to_excel(
+                writer,
+                index=False,
+            )
