@@ -18,10 +18,12 @@ class VehicleValidator:
 
         report = ValidationReport()
 
-        self._validate_catalog_lookup(
-            mapping_results,
-            report,
-        )
+        mapped_vehicles = [
+            result.mapped_vehicle
+            for result in mapping_results
+            if result.mapping_success
+        ]
+
 
         self._validate_required_fields(
             mapped_vehicles,

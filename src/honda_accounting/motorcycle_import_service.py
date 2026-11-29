@@ -97,7 +97,7 @@ class MotorcycleImportService:
         report = (
             self._validator
             .validate(
-                mapped_vehicles,
+                mapping_results,
                 invoice,
             )
         )
