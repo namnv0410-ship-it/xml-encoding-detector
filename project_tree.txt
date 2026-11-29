@@ -1,0 +1,216 @@
+Folder PATH listing for volume OS
+Volume serial number is EC4A-9DD6
+C:.
+¦   --output
+¦   .coverage
+¦   .gitignore
+¦   2611-X-0057454&22016.pdf
+¦   297031_1_K26THM.pdf
+¦   297031_1_K26THM.xml
+¦   667737_1_K26TVB.pdf
+¦   667737_1_K26TVB.xml
+¦   broken.xml
+¦   CHANGELOG.md
+¦   DM PT.xlsx
+¦   DM Xe.xlsx
+¦   dump_pgh.txt
+¦   LICENSE
+¦   New Text Document.txt
+¦   NK MQC XM 20.11.2026.xls
+¦   NK XM 20.11.2026.xls
+¦   NKPT 22.11.2026.xls
+¦   NKPT_Output.xlsx
+¦   project_tree.txt
+¦   pyproject.toml
+¦   python
+¦   raw_dump.txt
+¦   README.md
+¦   README.old.md
+¦   report.csv
+¦   report.json
+¦   structure.txt
+¦   t
+¦   test.xml
+¦   
++---.github
+¦   +---workflows
+¦           New Text Document.txt
+¦           publish.yml
+¦           pytest.yml
+¦           tests.yml
+¦           
++---.pytest_cache
+¦   ¦   .gitignore
+¦   ¦   CACHEDIR.TAG
+¦   ¦   README.md
+¦   ¦   
+¦   +---v
+¦       +---cache
+¦               lastfailed
+¦               nodeids
+¦               
++---.ruff_cache
+¦   ¦   .gitignore
+¦   ¦   CACHEDIR.TAG
+¦   ¦   
+¦   +---0.17.6
+¦           3464742306374162588
+¦           4343987158085144505
+¦           8227396189234706483
+¦           
++---dist
+¦       xml_encoding_detector-0.1.0-py3-none-any.whl
+¦       xml_encoding_detector-0.1.0.tar.gz
+¦       xml_encoding_detector-0.4.0-py3-none-any.whl
+¦       xml_encoding_detector-0.4.0.tar.gz
+¦       
++---output
+¦       NK_MQC_XM.xlsx
+¦       NK_XM.xlsx
+¦       
++---sample
+¦       196399_1_K26THM.xml
+¦       196400_1_K26THM.xml
+¦       196419_1_K26THM.xml
+¦       197756_1_K26THM.xml
+¦       File1.xml
+¦       File2.xml
+¦       File3.xml
+¦       File4.xml
+¦       New Text Document (2).txt
+¦       New Text Document.txt
+¦       report.html
+¦       
++---samples
+¦   ¦   a.xml
+¦   ¦   b.xml
+¦   ¦   
+¦   +---nested
+¦           c.xml
+¦           
++---scripts
+¦   ¦   check_export.py
+¦   ¦   check_export_columns.py
+¦   ¦   check_export_rows.py
+¦   ¦   check_invoice_object.py
+¦   ¦   check_motorcycle_catalog.py
+¦   ¦   check_mtoc.py
+¦   ¦   check_mtoc_lookup.py
+¦   ¦   check_nk_builder.py
+¦   ¦   check_nk_template.py
+¦   ¦   check_parts_invoice.py
+¦   ¦   check_part_catalog.py
+¦   ¦   check_pgh.py
+¦   ¦   check_pgh_table.py
+¦   ¦   check_vat_columns.py
+¦   ¦   check_vehicle.py
+¦   ¦   check_vehicle_mapper.py
+¦   ¦   check_vehicle_totals.py
+¦   ¦   check_xml_structure.py
+¦   ¦   find_invoice_tags.py
+¦   ¦   find_motorcycle.py
+¦   ¦   find_xml_files.py
+¦   ¦   generate_nkpt.py
+¦   ¦   New Text Document.txt
+¦   ¦   read_nkpt_template.py
+¦   ¦   
+¦   +---__pycache__
+¦           check_vehicle.cpython-312.pyc
+¦           
++---src
+¦   +---honda_accounting
+¦   ¦   ¦   catalog_loader.py
+¦   ¦   ¦   excel_exporter.py
+¦   ¦   ¦   misa_models.py
+¦   ¦   ¦   models.py
+¦   ¦   ¦   motorcycle_catalog.py
+¦   ¦   ¦   motorcycle_import_service.py
+¦   ¦   ¦   New Text Document.txt
+¦   ¦   ¦   nkpt_export_rows.py
+¦   ¦   ¦   nkpt_generator.py
+¦   ¦   ¦   nk_builders.py
+¦   ¦   ¦   nk_excel_exporter.py
+¦   ¦   ¦   nk_models.py
+¦   ¦   ¦   parts_mapper.py
+¦   ¦   ¦   part_converter.py
+¦   ¦   ¦   pgh_models.py
+¦   ¦   ¦   pgh_parser.py
+¦   ¦   ¦   vehicle_mapper.py
+¦   ¦   ¦   vehicle_models.py
+¦   ¦   ¦   vehicle_validator.py
+¦   ¦   ¦   xml_parser.py
+¦   ¦   ¦   
+¦   ¦   +---__pycache__
+¦   ¦           catalog_loader.cpython-312.pyc
+¦   ¦           excel_exporter.cpython-312.pyc
+¦   ¦           misa_models.cpython-312.pyc
+¦   ¦           models.cpython-312.pyc
+¦   ¦           motorcycle_catalog.cpython-312.pyc
+¦   ¦           nkpt_export_rows.cpython-312.pyc
+¦   ¦           nkpt_generator.cpython-312.pyc
+¦   ¦           nk_builders.cpython-312.pyc
+¦   ¦           nk_excel_exporter.cpython-312.pyc
+¦   ¦           nk_models.cpython-312.pyc
+¦   ¦           parts_mapper.cpython-312.pyc
+¦   ¦           part_converter.cpython-312.pyc
+¦   ¦           pgh_models.cpython-312.pyc
+¦   ¦           pgh_parser.cpython-312.pyc
+¦   ¦           vehicle_mapper.cpython-312.pyc
+¦   ¦           vehicle_models.cpython-312.pyc
+¦   ¦           vehicle_validator.cpython-312.pyc
+¦   ¦           xml_parser.cpython-312.pyc
+¦   ¦           
+¦   +---xml_encoding_detector
+¦   ¦   ¦   cli.py
+¦   ¦   ¦   detector.py
+¦   ¦   ¦   gui.py
+¦   ¦   ¦   New Text Document.txt
+¦   ¦   ¦   report.py
+¦   ¦   ¦   __init__.py
+¦   ¦   ¦   __main__.py
+¦   ¦   ¦   
+¦   ¦   +---__pycache__
+¦   ¦           cli.cpython-312.pyc
+¦   ¦           detector.cpython-312.pyc
+¦   ¦           gui.cpython-312.pyc
+¦   ¦           report.cpython-312.pyc
+¦   ¦           __init__.cpython-312.pyc
+¦   ¦           __main__.cpython-312.pyc
+¦   ¦           
+¦   +---xml_encoding_detector.egg-info
+¦           .gitignore.txt
+¦           dependency_links.txt
+¦           entry_points.txt
+¦           PKG-INFO
+¦           requires.txt
+¦           SOURCES.txt
+¦           top_level.txt
+¦           
++---tests
+    ¦   New Text Document.txt
+    ¦   test_catalog_loader.py
+    ¦   test_cli.py
+    ¦   test_detector.py
+    ¦   test_detector.py.txt
+    ¦   test_models.py
+    ¦   test_motorcycle_catalog.py
+    ¦   test_nkpt_export_rows.py
+    ¦   test_nkpt_generator.py
+    ¦   test_parts_mapper.py
+    ¦   test_part_converter.py
+    ¦   test_report_statistics.py.txt
+    ¦   test_xml_parser.py
+    ¦   
+    +---__pycache__
+            test_catalog_loader.cpython-312-pytest-9.2.0.pyc
+            test_cli.cpython-312-pytest-9.2.0.pyc
+            test_cli.cpython-312.pyc
+            test_detector.cpython-312-pytest-9.2.0.pyc
+            test_models.cpython-312-pytest-9.2.0.pyc
+            test_motorcycle_catalog.cpython-312-pytest-9.2.0.pyc
+            test_nkpt_export_rows.cpython-312-pytest-9.2.0.pyc
+            test_nkpt_generator.cpython-312-pytest-9.2.0.pyc
+            test_parts_mapper.cpython-312-pytest-9.2.0.pyc
+            test_part_converter.cpython-312-pytest-9.2.0.pyc
+            test_xml_parser.cpython-312-pytest-9.2.0.pyc
+            
